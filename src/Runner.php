@@ -26,17 +26,17 @@ final class Runner
     {
         try {
             $env = Environment::load((string) getcwd(), getenv());
-            if (!$env->flag('MONITOR_ENABLED', true)) {
-                $this->note('Monitor: wyłączony (MONITOR_ENABLED=0).');
+            if (!$env->flag('MVPDOERS_MONITOR_ENABLED', true)) {
+                $this->note('Monitor: wyłączony (MVPDOERS_MONITOR_ENABLED=0).');
 
                 return true;
             }
 
-            $url = $env->get('MONITOR_REPORT_URL') ?? $this->extraUrl();
-            $token = $env->get('MONITOR_TOKEN');
+            $url = $env->get('MVPDOERS_MONITOR_REPORT_URL') ?? $this->extraUrl();
+            $token = $env->get('MVPDOERS_MONITOR_TOKEN');
             if (null === $url || null === $token) {
                 // Na maszynie programisty bez konfiguracji nie hałasujemy; ręczne wywołanie mówi, czego brakuje
-                $message = 'Monitor: pominięto raport, brak MONITOR_REPORT_URL i MONITOR_TOKEN.';
+                $message = 'Monitor: pominięto raport, brak MVPDOERS_MONITOR_REPORT_URL i MVPDOERS_MONITOR_TOKEN.';
                 if ($manual) {
                     $this->io->writeError('<warning>' . $message . '</warning>');
 

@@ -39,7 +39,7 @@ final class DatabaseProbe
         $declared = isset($query['serverVersion']) && \is_string($query['serverVersion']) ? self::cleanVersion($query['serverVersion']) : null;
 
         $version = null;
-        if ($env->flag('MONITOR_DB_CONNECT', true)) {
+        if ($env->flag('MVPDOERS_MONITOR_DB_CONNECT', true)) {
             try {
                 $version = self::serverVersion($type, $parts);
             } catch (\Throwable) {

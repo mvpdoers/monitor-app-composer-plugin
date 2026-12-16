@@ -23,7 +23,7 @@ final class DatabaseProbeTest extends TestCase
 
     public function test_reads_type_and_declared_version_without_connecting(): void
     {
-        $env = new Environment(['DATABASE_URL' => 'mysql://app:tajne@baza.wewnetrzna:3306/sklep?serverVersion=8.4&charset=utf8mb4', 'MONITOR_DB_CONNECT' => '0']);
+        $env = new Environment(['DATABASE_URL' => 'mysql://app:tajne@baza.wewnetrzna:3306/sklep?serverVersion=8.4&charset=utf8mb4', 'MVPDOERS_MONITOR_DB_CONNECT' => '0']);
 
         $database = DatabaseProbe::detect($env);
 

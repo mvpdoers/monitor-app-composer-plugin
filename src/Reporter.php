@@ -20,7 +20,7 @@ final class Reporter
     public static function send(string $url, string $token, array $report): array
     {
         if (1 !== preg_match('#^https?://#i', $url)) {
-            return ['ok' => false, 'message' => 'MONITOR_REPORT_URL musi być adresem http(s).'];
+            return ['ok' => false, 'message' => 'MVPDOERS_MONITOR_REPORT_URL musi być adresem http(s).'];
         }
         if (str_starts_with(strtolower($url), 'http://') && !self::isLocal($url)) {
             return ['ok' => false, 'message' => 'Raport zawiera listę paczek, więc wysyłamy go tylko przez HTTPS (http jest dozwolone tylko dla localhost).'];
@@ -57,7 +57,7 @@ final class Reporter
 
         return match (true) {
             $status >= 200 && $status < 300 => ['ok' => true, 'message' => 'Raport wysłany do Monitora.'],
-            401 === $status => ['ok' => false, 'message' => 'Monitor odrzucił token (HTTP 401): sprawdź MONITOR_TOKEN.'],
+            401 === $status => ['ok' => false, 'message' => 'Monitor odrzucił token (HTTP 401): sprawdź MVPDOERS_MONITOR_TOKEN.'],
             403 === $status => ['ok' => false, 'message' => 'Monitor nie przyjmuje raportów dla tego projektu (HTTP 403, projekt zarchiwizowany?).'],
             default => ['ok' => false, 'message' => \sprintf('Monitor odpowiedział błędem HTTP %d.', $status)],
         };

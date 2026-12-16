@@ -28,8 +28,8 @@ W raporcie **nie ma** haseł, zmiennych środowiskowych, hosta ani nazwy bazy, �
 3. Ustaw zmienne środowiskowe tam, gdzie działa Composer (CI, build obrazu, serwer):
 
    ```bash
-   MONITOR_REPORT_URL=https://apps.mvpdoers.com/monitor/api/reports
-   MONITOR_TOKEN=mon_...
+   MVPDOERS_MONITOR_REPORT_URL=https://apps.mvpdoers.com/monitor/api/reports
+   MVPDOERS_MONITOR_TOKEN=mon_...
    ```
 
    Adres można też dać w `composer.json` (token **nigdy** nie powinien tam trafić, bo repozytorium jest współdzielone):
@@ -43,13 +43,13 @@ Zmienne są czytane ze środowiska procesu, a w razie braku z plików `.env.loca
 ## Zachowanie
 
 - Hooki `post-install-cmd` i `post-update-cmd` **nigdy nie przerywają instalacji**: brak konfiguracji, błąd sieci, odrzucony token albo awaria zbierania danych to co najwyżej ostrzeżenie.
-- Bez `MONITOR_REPORT_URL` i `MONITOR_TOKEN` wtyczka milczy (komunikat widać z `-v`), więc na komputerze programisty niczego nie zmienia.
+- Bez `MVPDOERS_MONITOR_REPORT_URL` i `MVPDOERS_MONITOR_TOKEN` wtyczka milczy (komunikat widać z `-v`), więc na komputerze programisty niczego nie zmienia.
 - `composer monitor:report` wysyła raport ręcznie (np. z crona na serwerze, gdzie widać prawdziwe PHP i bazę) i kończy się kodem błędu, gdy wysyłka się nie uda.
 - Raport idzie tylko przez HTTPS (http tylko dla `localhost`, `*.local`, `*.test`), z limitem 8 s.
 
 ## Baza danych
 
-Rodzaj bazy bierzemy ze schematu `DATABASE_URL` (mysql, mariadb, postgresql, sqlite). Jeśli się da, wtyczka łączy się z bazą (limit 2 s) tylko po to, żeby odczytać wersję serwera. Bez połączenia używa `serverVersion` z adresu, a bez niego wersja zostaje pusta. `MONITOR_DB_CONNECT=0` wyłącza łączenie.
+Rodzaj bazy bierzemy ze schematu `DATABASE_URL` (mysql, mariadb, postgresql, sqlite). Jeśli się da, wtyczka łączy się z bazą (limit 2 s) tylko po to, żeby odczytać wersję serwera. Bez połączenia używa `serverVersion` z adresu, a bez niego wersja zostaje pusta. `MVPDOERS_MONITOR_DB_CONNECT=0` wyłącza łączenie.
 
 **Uwaga:** `composer install` często działa w CI albo w buildzie obrazu, gdzie PHP, rozszerzenia i baza różnią się od produkcji. Raport opisuje środowisko, w którym uruchomiono Composera. Jeśli chcesz mieć dane z produkcji, uruchom `composer monitor:report` na serwerze produkcyjnym (np. po wdrożeniu albo z crona).
 
@@ -57,15 +57,15 @@ Rodzaj bazy bierzemy ze schematu `DATABASE_URL` (mysql, mariadb, postgresql, sql
 
 | Zmienna | Znaczenie |
 |---|---|
-| `MONITOR_REPORT_URL` | adres endpointu (`…/monitor/api/reports`) |
-| `MONITOR_TOKEN` | token strony z Monitora (`mon_…`) |
-| `MONITOR_ENABLED=0` | wyłącza wtyczkę |
-| `MONITOR_DB_CONNECT=0` | nie łącz się z bazą, tylko rodzaj (i `serverVersion`) z `DATABASE_URL` |
+| `MVPDOERS_MONITOR_REPORT_URL` | adres endpointu (`…/monitor/api/reports`) |
+| `MVPDOERS_MONITOR_TOKEN` | token strony z Monitora (`mon_…`) |
+| `MVPDOERS_MONITOR_ENABLED=0` | wyłącza wtyczkę |
+| `MVPDOERS_MONITOR_DB_CONNECT=0` | nie łącz się z bazą, tylko rodzaj (i `serverVersion`) z `DATABASE_URL` |
 | `DATABASE_URL` | wykrywanie bazy (format Doctrine) |
 
 ## Kontrakt raportu (schemat 1)
 
-`POST {MONITOR_REPORT_URL}`, `Authorization: Bearer <token>`, `Content-Type: application/json`:
+`POST {MVPDOERS_MONITOR_REPORT_URL}`, `Authorization: Bearer <token>`, `Content-Type: application/json`:
 
 ```json
 {
