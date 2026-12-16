@@ -1,4 +1,6 @@
-# mvpdoers/composer-monitor
+# mvpdoers/monitor-app-composer-plugin
+
+Repozytorium: https://github.com/mvpdoers/monitor-app-composer-plugin
 
 Wtyczka Composera, która po `composer install` i `composer update` wysyła do aplikacji **Monitor** (MVPdoers) raport o aplikacji PHP:
 
@@ -16,12 +18,15 @@ W raporcie **nie ma** haseł, zmiennych środowiskowych, hosta ani nazwy bazy, �
 2. W projekcie aplikacji zainstaluj wtyczkę jako **zwykłą zależność**, nie `--dev`. Wdrożenie z `composer install --no-dev` pominęłoby wtyczkę dev i raport by nie wyszedł.
 
    ```bash
-   composer config allow-plugins.mvpdoers/composer-monitor true
-   composer require mvpdoers/composer-monitor
+   composer config allow-plugins.mvpdoers/monitor-app-composer-plugin true
+   composer require mvpdoers/monitor-app-composer-plugin
    ```
 
-   Pakiet nie jest na Packagist. Dodaj repozytorium (np. GitLab firmy):
-   `composer config repositories.mvpdoers-monitor vcs <adres repozytorium>`.
+   Pakiet nie jest na Packagist. Dodaj repozytorium z GitHuba:
+
+   ```bash
+   composer config repositories.mvpdoers-monitor vcs https://github.com/mvpdoers/monitor-app-composer-plugin
+   ```
 
 3. Ustaw zmienne środowiskowe tam, gdzie działa Composer (CI, build obrazu, serwer):
 
