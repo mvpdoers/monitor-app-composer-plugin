@@ -17,15 +17,12 @@ W raporcie **nie ma** haseł, zmiennych środowiskowych, hosta ani nazwy bazy, �
 1. W aplikacji w Monitorze: projekt → „Dodaj aplikację PHP”. Po zapisaniu zobaczysz **token** (tylko raz) i gotową instrukcję.
 2. W projekcie aplikacji zainstaluj wtyczkę jako **zwykłą zależność**, nie `--dev`. Wdrożenie z `composer install --no-dev` pominęłoby wtyczkę dev i raport by nie wyszedł.
 
-   ```bash
-   composer config allow-plugins.mvpdoers/monitor-app-composer-plugin true
-   composer require mvpdoers/monitor-app-composer-plugin
-   ```
-
-   Pakiet nie jest na Packagist. Dodaj repozytorium z GitHuba:
+   Pakiet nie jest na Packagist, więc najpierw dodaj repozytorium z GitHuba:
 
    ```bash
    composer config repositories.mvpdoers-monitor vcs https://github.com/mvpdoers/monitor-app-composer-plugin
+   composer config allow-plugins.mvpdoers/monitor-app-composer-plugin true
+   composer require mvpdoers/monitor-app-composer-plugin
    ```
 
 3. Ustaw zmienne środowiskowe tam, gdzie działa Composer (CI, build obrazu, serwer):
