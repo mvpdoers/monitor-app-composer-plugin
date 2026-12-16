@@ -1,0 +1,33 @@
+{
+    "name": "mvpdoers/monitor-app-composer-plugin",
+    "description": "Wtyczka Composera wysyłająca do aplikacji Monitor (MVPdoers) raport o wersji PHP, rozszerzeniach, bazie danych i zainstalowanych paczkach po composer install i update.",
+    "type": "composer-plugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "composer-plugin-api": "^2.3"
+    },
+    "require-dev": {
+        "composer/composer": "^2.8",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mvpdoers\\ComposerMonitor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mvpdoers\\ComposerMonitor\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "class": "Mvpdoers\\ComposerMonitor\\Plugin"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
